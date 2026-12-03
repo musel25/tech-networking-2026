@@ -18,6 +18,10 @@ Abre [la cola local](http://127.0.0.1:8765/). Para encontrar perfiles, usa la se
 
 El contador muestra las invitaciones nuevas que confirmas aquí, según el día y la semana de Tijuana. La meta inicial es cinco por día laborable. Consulta el saldo de notas en tu cuenta de LinkedIn.
 
+## Búsqueda programada
+
+El [procedimiento por hora](docs/hourly-discovery.md) incluye la instrucción y el setup de la tarea en T3 Code. Los resultados verificados aparecen en la cola y quedan listos para revisión.
+
 ## Datos locales
 
 La base SQLite se crea en `.local/networking.sqlite3`. El repositorio público contiene el código y el procedimiento. Guarda los lotes JSON, el historial y cualquier copia de la base en `.local/`.
