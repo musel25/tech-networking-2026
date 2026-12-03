@@ -8,7 +8,8 @@
 4. Lee el cargo y la trayectoria. Considera *Software Engineer*, *Software Development Engineer*, *Machine Learning Engineer*, *Data Engineer* y puestos de plataforma, backend o infraestructura. Incluye a un reclutador solo si hay una vacante concreta por consultar.
 5. Da prioridad a quien tenga experiencia reciente en su primer puesto en EE. UU. y un vínculo con el Tec. Dentro de ese grupo, busca también experiencia en Tijuana o Baja California. Si el lote queda corto, incluye a ingenieros con una trayectoria documentada en México. Usa estudios, empleo u otra evidencia publicada para reconstituir la trayectoria. Evita deducir ciudadanía, origen o visa del nombre.
 6. Registra la fuente, la fecha en que la consultaste, el nombre, el cargo, la empresa y la ubicación que allí se indican. Si las fuentes discrepan o el puesto actual es incierto, deja la ficha **Por revisar** y explica qué dato falta.
-7. Escribe una nota de hasta 200 caracteres con un punto en común y un detalle real. Prepara una pregunta de seguimiento. Si el camino a EE. UU. es conocido, pregunta qué parte del proceso le ayudó. Si es incierto, permite que la persona describa su ruta. Pregunta por la TN más adelante y confirma cualquier opción con el reclutador de la vacante.
+7. Escribe una nota de hasta 200 caracteres con un punto en común y un detalle real. Termina con una pregunta sobre qué tan difícil es hoy conseguir un puesto en EE. UU. sin ciudadanía estadounidense. Por ejemplo, «¿Qué tan difícil ves hoy conseguir un puesto de software en EE. UU. sin ciudadanía estadounidense?».
+8. Prepara un seguimiento distinto. Pregunta cómo consiguió su primer puesto en EE. UU. o qué parte del proceso le ayudó. Pregunta por la TN más adelante y confirma cualquier opción con el reclutador de la vacante.
 
 Consultas iniciales:
 
@@ -31,7 +32,7 @@ Guarda una lista JSON en `.local/`. Cada elemento usa esta estructura con datos 
       "source_url": "https://example.org/bio",
       "checked_on": "2026-12-03",
       "evidence": "La biografía indica estudios en el Tec y un puesto en Seattle.",
-      "note": "Hola, Alex. También estudié en el Tec. Me gustaría conocer tu experiencia como ingeniero en Seattle.",
+      "note": "Hola, Alex. También estudié en el Tec. Vi que trabajas como ingeniero en Seattle. ¿Qué tan difícil ves hoy conseguir un puesto de software en EE. UU. sin ciudadanía estadounidense?",
       "followup": "Gracias por conectar. ¿Cómo conseguiste tu primer puesto de software en EE. UU.?"
     }
 
