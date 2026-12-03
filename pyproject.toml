@@ -3,4 +3,14 @@ name = "tech-networking-2026"
 version = "0.1.0"
 description = "Pipeline local para encontrar ingenieros de software en EE. UU., preparar invitaciones y registrar el seguimiento"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "flask>=3.1,<4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
