@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Cola de contactos{% endblock %} · Tech Networking</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='copy.js') }}" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="{{ url_for('board') }}">Tech Networking</a>
+    <nav aria-label="Principal">
+      <a href="{{ url_for('board') }}"{% if request.endpoint == 'board' %} aria-current="page"{% endif %}>Cola</a>
+      <a href="{{ url_for('search') }}"{% if request.endpoint == 'search' %} aria-current="page"{% endif %}>Búsqueda</a>
+    </nav>
+  </header>
+  <main>{% block body %}{% endblock %}</main>
+</body>
+</html>

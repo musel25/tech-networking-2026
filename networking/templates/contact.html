@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% block title %}{{ profile['name'] }}{% endblock %}
+{% macro action(name, label) %}
+  <form method="post" action="{{ url_for('record_event', contact_id=profile['id']) }}">
+    <input type="hidden" name="token" value="{{ token }}">
+    <input type="hidden" name="version" value="{{ profile['version'] }}">
+    <input type="hidden" name="action" value="{{ name }}">
+    <button type="submit" class="secondary">{{ label }}</button>
+  </form>
+{% endmacro %}
+{% macro record(name, heading, label, text, maximum, required=false) %}
+  <form method="post" action="{{ url_for('record_event', contact_id=profile['id']) }}" aria-labelledby="record-{{ name }}">
+    <input type="hidden" name="token" value="{{ token }}">
+    <input type="hidden" name="version" value="{{ profile['version'] }}">
+    <input type="hidden" name="action" value="{{ name }}">
+    <h3 id="record-{{ name }}">{{ heading }}</h3>
+    <div class="field">
+      <label for="text-{{ name }}">{{ label }}</label>
+      <textarea id="text-{{ name }}" name="text" maxlength="{{ maximum }}" rows="3"{% if required %} required{% endif %}>{{ action_data['text'] if action_data and action_data['action'] == name else text }}</textarea>
+    </div>
+    {% if name in ['sent', 'existing_sent', 'followup'] %}
+      <button type="button" data-copy="text-{{ name }}" hidden>{{ 'Copiar mensaje' if name == 'followup' else 'Copiar nota' }}</button>
+    {% endif %}
+    <button type="submit" class="secondary">{{ heading }}</button>
+  </form>
+{% endmacro %}
+{% block body %}
+  {% set status = profile['status'] %}
+  <div class="crumb"><a href="{{ url_for('board') }}">Volver a la cola</a></div>
+  <section class="hero">
+    <div><h1>{{ profile['name'] }}</h1><p>{{ profile['company'] }} · {{ profile['role'] }} · {{ profile['location'] }}</p></div>
+    <span class="status" data-status="{{ status }}">{{ statuses[status] }}</span>
+  </section>
+  <div class="contact-grid">
+    <section class="panel section">
+      <h2>Evidencia</h2>
+      <p class="muted">{{ lanes[profile['lane']] }}</p>
+      <p class="wrap">{{ profile['evidence'] or 'Pendiente de revisión.' }}</p>
+      <div class="actions">
+        {% if profile['source_url'] %}<a href="{{ profile['source_url'] }}" target="_blank" rel="noopener noreferrer">Abrir fuente</a>{% endif %}
+        {% if profile['checked_on'] %}<span class="muted">Revisión · {{ profile['checked_on'] }}</span>{% endif %}
+      </div>
+    </section>
+    <section class="panel section history">
+      <h2>Historial</h2>
+      <ol>
+        {% for event in events %}
+          <li><strong>{{ event_labels[event['kind']] }}</strong><time datetime="{{ event['occurred_at'] }}">{{ event['occurred_at']|local_time }}</time>
+            {% if event['body'] %}<p class="wrap">{{ event['body'] }}</p>{% endif %}
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+    <section class="panel section workflow">
+      <div class="section-header">
+        <h2>{{ 'Invitación' if status in ['review', 'ready'] else 'Seguimiento' }}</h2>
+        <a class="button secondary" href="{{ profile['profile_url'] }}" target="_blank" rel="noopener noreferrer">Abrir perfil</a>
+      </div>
+      {% if event_error %}<p class="error" role="alert" tabindex="-1">{{ event_error }}</p>{% endif %}
+      {% if status == 'review' %}
+        <p>Revisa el perfil y comprueba si ya existe una invitación o conexión.</p>
+        {% if profile['note'] %}
+          <div class="field">
+            <label for="note-preview">Nota propuesta</label>
+            <textarea id="note-preview" readonly rows="3">{{ profile['note'] }}</textarea>
+          </div>
+          <button type="button" data-copy="note-preview" hidden>Copiar nota</button>
+        {% endif %}
+        <div class="actions">
+          {{ action('ready', 'Marcar como lista') }}
+          {{ action('skipped', 'Descartar') }}
+        </div>
+      {% elif status == 'ready' %}
+        <p>Comprueba en LinkedIn si ya existe una invitación o conexión. Si falta, copia la nota y envía la invitación allí. Después registra el envío aquí.</p>
+        {{ record('sent', 'Ya envié la invitación', 'Nota enviada (déjala vacía si enviaste sin nota)', profile['note'], 200) }}
+        <div class="actions">{{ action('reopen', 'Volver a revisión') }}{{ action('skipped', 'Descartar') }}</div>
+      {% elif status == 'sent' %}
+        <p>Registra la aceptación cuando aparezca en LinkedIn.</p>
+        {{ action('accepted', 'Registrar aceptación') }}
+      {% elif status in ['accepted', 'replied'] %}
+        {% if not followed_up %}
+          <p>Pega el mensaje en LinkedIn. Regístralo aquí después de enviarlo.</p>
+          {{ record('followup', 'Ya envié el seguimiento', 'Mensaje de seguimiento (obligatorio)', profile['followup'], 2000, true) }}
+        {% endif %}
+        {% if status == 'accepted' %}
+        <details{% if action_data and action_data['action'] == 'replied' %} open{% endif %}>
+          <summary>Registrar respuesta</summary>
+          {{ record('replied', 'Guardar respuesta', 'Respuesta o resumen (obligatorio)', '', 2000, true) }}
+        </details>
+        {% endif %}
+      {% elif status == 'skipped' %}
+        {{ action('reopen', 'Volver a revisión') }}
+      {% endif %}
+      {% if status in ['review', 'ready'] %}
+        {% if profile['followup'] %}
+          <details><summary>Ver borrador de seguimiento</summary><p class="wrap">{{ profile['followup'] }}</p></details>
+        {% endif %}
+        <details{% if action_data and action_data['action'] == 'existing_sent' %} open{% endif %}>
+          <summary>Ya había contactado a esta persona</summary>
+          {{ record('existing_sent', 'Registrar invitación previa', 'Nota anterior (opcional)', '', 200) }}
+          {{ action('existing_accepted', 'Registrar conexión previa') }}
+        </details>
+      {% endif %}
+      <p id="copy-status" role="status"></p>
+    </section>
+  </div>
+
+  <details class="panel editor"{% if error %} open{% endif %}>
+    <summary id="edit-heading">Editar ficha y borradores</summary>
+    <form method="post" action="{{ url_for('edit_contact', contact_id=profile['id']) }}" aria-labelledby="edit-heading">
+      <input type="hidden" name="token" value="{{ token }}">
+      <input type="hidden" name="version" value="{{ profile['version'] }}">
+      {% if error %}<p class="error" role="alert" tabindex="-1">{{ error }}</p>{% endif %}
+      {% include 'fields.html' %}
+      <button type="submit">Guardar cambios</button>
+    </form>
+  </details>
+{% endblock %}

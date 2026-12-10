@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block body %}
+  <section class="hero">
+    <div><h1>Cola de contactos</h1><p>Invitaciones para revisar y conversaciones para seguir.</p></div>
+    <div class="counts" aria-label="Invitaciones registradas en Tijuana">
+      <div><strong>{{ sent[0] }} / 5</strong><span>hoy</span></div>
+      <div><strong>{{ sent[1] }} / 25</strong><span>esta semana</span></div>
+    </div>
+  </section>
+  <p class="muted measure">Meta de lunes a viernes. El contador usa la hora de Tijuana y registra solo los envíos nuevos que confirmes aquí.</p>
+  <search class="panel filters">
+    <form method="get" action="{{ url_for('board') }}" aria-label="Filtrar contactos">
+      <div class="field"><label for="q">Nombre, puesto o ciudad</label>
+        <input type="search" name="q" id="q" value="{{ query }}" maxlength="200"></div>
+      <div class="field"><label for="company-filter">Empresa</label>
+        <select id="company-filter" name="company">
+          <option value="">Todas</option>
+          {% for option in companies %}<option{% if option == company %} selected{% endif %}>{{ option }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field"><label for="status-filter">Estado</label>
+        <select id="status-filter" name="status">
+          <option value="">Todos</option>
+          {% for key, label in statuses.items() %}
+            <option value="{{ key }}"{% if key == status %} selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <button type="submit">Filtrar</button>
+    </form>
+  </search>
+
+  <div class="section-header"><h2>Perfiles <span class="muted">({{ contacts|length }})</span></h2>
+    <a href="#add-profile">Agregar perfil</a></div>
+  <ul class="profiles">
+    {% for contact in contacts %}
+      <li class="panel profile-row">
+        <div>
+          <h3><a href="{{ url_for('contact', contact_id=contact['id']) }}">{{ contact['name'] }}</a></h3>
+          <p>{{ contact['company'] }} · {{ contact['role'] }} · {{ contact['location'] }}</p>
+          <p class="muted">{{ lanes[contact['lane']] }}</p>
+        </div>
+        <span class="status" data-status="{{ contact['status'] }}">{{ statuses[contact['status']] }}</span>
+      </li>
+    {% else %}
+      <li class="panel empty">No hay perfiles con estos filtros. <a href="{{ url_for('search') }}">Ver búsquedas</a></li>
+    {% endfor %}
+  </ul>
+
+  <details class="panel editor" id="add-profile"{% if error %} open{% endif %}>
+    <summary id="add-heading">Agregar perfil</summary>
+    <form method="post" action="{{ url_for('add_contact') }}" aria-labelledby="add-heading">
+      <input type="hidden" name="token" value="{{ token }}">
+      {% if error %}<p class="error" role="alert" tabindex="-1">{{ error }}</p>{% endif %}
+      {% include 'fields.html' %}
+      <button type="submit">Guardar perfil</button>
+    </form>
+  </details>
+{% endblock %}

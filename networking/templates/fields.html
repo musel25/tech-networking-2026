@@ -1,0 +1,30 @@
+<div class="field-grid">
+    <div class="field wide"><label for="profile_url">Perfil de LinkedIn (obligatorio)</label>
+      <input id="profile_url" name="profile_url" type="url" required maxlength="2000" autocomplete="off" value="{{ form['profile_url'] }}"></div>
+  <div class="field"><label for="name">Nombre (obligatorio)</label>
+    <input id="name" name="name" required maxlength="120" value="{{ form['name'] }}"></div>
+  <div class="field"><label for="company">Empresa (obligatorio)</label>
+    <input id="company" name="company" required maxlength="120" value="{{ form['company'] }}"></div>
+  <div class="field"><label for="role">Puesto (obligatorio)</label>
+    <input id="role" name="role" required maxlength="160" value="{{ form['role'] }}"></div>
+  <div class="field"><label for="location">Ubicación en EE. UU. (obligatorio)</label>
+    <input id="location" name="location" required maxlength="140" value="{{ form['location'] }}"></div>
+  <div class="field"><label for="lane">Vínculo con México (obligatorio)</label>
+    <select id="lane" name="lane" required>
+      <option value="">Selecciona un vínculo</option>
+      {% for key, label in lanes.items() %}
+        <option value="{{ key }}"{% if form['lane'] == key %} selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="field"><label for="checked_on">Fecha de revisión</label>
+    <input id="checked_on" name="checked_on" type="date" value="{{ form['checked_on'] }}"></div>
+  <div class="field wide"><label for="source_url">Enlace a la fuente pública</label>
+    <input id="source_url" name="source_url" maxlength="2000" type="url" autocomplete="off" value="{{ form['source_url'] }}"></div>
+  <div class="field wide"><label for="evidence">Evidencia y motivo para contactar</label>
+    <textarea id="evidence" name="evidence" rows="3" maxlength="2000">{{ form['evidence'] }}</textarea></div>
+  <div class="field wide"><label for="note">Nota propuesta (hasta 200 caracteres)</label>
+    <textarea id="note" name="note" rows="3" maxlength="200">{{ form['note'] }}</textarea></div>
+  <div class="field wide"><label for="followup">Mensaje de seguimiento propuesto</label>
+    <textarea id="followup" name="followup" rows="3" maxlength="1500">{{ form['followup'] }}</textarea></div>
+</div>
