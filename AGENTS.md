@@ -6,6 +6,8 @@ When the user asks to continue networking, inspect the local queue first. Reuse 
 
 Use public sources for research. Prepare drafts in the local queue. The user sends invitations and messages in LinkedIn. Record an invitation, acceptance or reply only when the user confirms the event or provides direct evidence of it. Keep existing pending invitations and connections out of the new-invitation queue.
 
+For an hourly run, use [docs/hourly-discovery.md](docs/hourly-discovery.md). For a manual batch, honor the requested count and apply the same verification and deduplication rules.
+
 Keep the database, imported records, backups and private notes in the ignored `.local/` directory. Keep LinkedIn credentials outside this project. Never copy application or candidate data from another repository into tracked files.
 
 Run `uv run pytest` before committing behavior changes. Use a topic branch. Push each commit and open a pull request for review.
