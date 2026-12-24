@@ -1,5 +1,9 @@
 # Tech Networking 2026
 
+For queue setup and storage, use the [local guide](README.md#datos-locales). Distinguish a prepared draft from confirmed outreach.
+
+## Batch workflow
+
 Read [README.md](README.md) and [docs/workflow.md](docs/workflow.md) before preparing a batch.
 
 When the user asks to continue networking, inspect the local queue first. Reuse existing profiles and drafts. Find enough verified prospects to prepare the requested batch. If the user gives no count, prepare up to five profiles with a dated source, a short invitation and a follow-up question. Keep unanswered facts visible in the evidence. Report a short batch accurately.
